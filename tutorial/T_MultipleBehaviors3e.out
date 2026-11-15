@@ -1,4 +1,4 @@
-T_MultipleBehaviors3e.java:12: error: the type modifier/annotation is not permitted on a primitive type: int
+T_MultipleBehaviors3e.java:12: warning: the annotation /*@ nullable */ is in the wrong position: the element type int cannot take it; it is used as if written on the array type: int /*@ nullable */ []
     public void inrange(/*@ nullable @*/ int[] a,   // ERROR: parsing problem!
                             ^
-1 error
+1 warning

@@ -47,7 +47,7 @@ for f in $files ; do
     grep -v "Note:" $logt > $log
     if [ -e $o ]; then 
 	if [ $e -eq "0" ]; then 
-	    if [ "$f" != "T_PureMethod1.java" ]; then X=1; echo $f "has out file but exit code of 0"; fi; ## Special case of all warnings so 0 exit code
+	    if [ "$f" != "T_PureMethod1.java" -a "$f" != "T_MultipleBehaviors3e.java" ]; then X=1; echo $f "has out file but exit code of 0"; fi; ## Special cases of all warnings, so a 0 exit code
 	fi 
 	cat $log | sed -e 's/[0-9][0-9.]* secs/TTTT secs/' | sed -e 's/DURATION:[ ]*TTTT/DURATION:          TTTT/' | tee $o.actual | cmp -s - $o ; z=$? ;
 	if [ $z -ne "0" ]; then 

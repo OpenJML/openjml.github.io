@@ -1,4 +1,7 @@
-T_Old.java:17: verify: Validity is unknown - no model available method T_Old.mygcd -  (possible timeout): (error "line 594 column 18: model is not available")
-  public int mygcd(int x, int y) {
-             ^
-1 verification failure
+T_Old.java:18: verify: The prover cannot establish an assertion (Postcondition: T_Old.java:15:) in method mygcd
+      return 1; // placeholder
+      ^
+T_Old.java:15: verify: Associated declaration: T_Old.java:18:
+  //@ ensures \result == Math.gcd(x,y); // spec from Math library
+      ^
+2 verification failures
