@@ -8,7 +8,7 @@ title: JML Tutorial - Exercises - Installation
 This should show a brief message (on standard output, i.e., the console/terminal) like the following.
 
 ```
-openjml 21.0.28
+openjml 21.0.29
 ```
 
 If that does not happen, make sure you have `openjml` in your `PATH` and take whatever (OS specific) steps may be needed to make sure that you have permission to execute OpenJML, etc.
