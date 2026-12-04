@@ -40,7 +40,7 @@ You can even see that in the example above: if the array `a` does not
 contain any elements, then the predicate in the assume statement will be false;
 so the code cannot always return an index into `a` of an element holding 0.
 Do you see why the code needs `a` to have an element holding 0?
-Do you see why the assume statement in the code might be false in that case?
+Do you see why the assume statement in the code might be false if that is not the case?
 
 The situation can even be worse. Consider the following drastic, if trivial, case.
 ```Java
