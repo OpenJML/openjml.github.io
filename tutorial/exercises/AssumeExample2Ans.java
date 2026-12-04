@@ -1,42 +1,45 @@
 // openjml --esc AssumeExample2Ans.java
 public class AssumeExample2Ans {
-    public int sortFindMax(int[] a) {
+    public boolean isSortedIncreasing(int[] a) {
         //@ assume a != null; // implicit in JML
-        //@ assume 0 < a.length;
-        int max;
+        // first assume here
+        //@ assume 0 < a.length < Integer.MAX_VALUE;
 
-        //@ maintaining 0 <= i && i <= a.length-1;
-        //@ maintaining (\forall int k; 0 <= k < i; a[k] <= a[k+1]);
-        //@ maintaining (\forall int l,m; 0 <= l < i < m < a.length; a[l] <= a[m]);
-        //@ decreasing a.length - i - 1;
-        for (int i = 0; i < a.length-1; i++) {
-            //@ assert 0 <= i && i < a.length-1 < a.length;
-            //@ assert i+1 < a.length;
-            //@ assert (\forall int k; 0 <= k < i; a[k] <= a[k+1]);
-
-            //@ maintaining i < j <= a.length;
-            //@ maintaining (\forall int k; 0 <= k < i; a[k] <= a[k+1]);
-            //@ maintaining (\forall int l,m; 0 <= l < i < m < a.length; a[l] <= a[m]);
-            //@ loop_assigns j, a[i .. ];
-            //@ decreasing a.length - j;
-            for (int j = i+1; j < a.length; j++) {
-                //@ assert 0 <= i < j;
-                //@ assert j < a.length;
-                if (a[i] > a[j]) {
-                    int temp = a[i];
-                    a[i] = a[j];
-                    a[j] = temp;
-                }
-                //@ assert a[i] <= a[j];
-                //@ assert (\forall int k; 0 <= k < i; a[k] <= a[k+1]);
-            }
-            //@ assert (\forall int n; i < n < a.length; a[i] <= a[n]);
-            //@ assert a[i] <= a[i+1];
-            //@ assert (\forall int k; 0 <= k < i; a[k] <= a[k+1]);
+        if (a.length == 1) {
+            return true;
         }
-        max = a[a.length-1];
+
+        //@ assert 1 < a.length < Integer.MAX_VALUE;
+
+        int i = 0;
+
+        // Without the two maintaining clauses below, this doesn't verify
+        // but it does verify with them!
+        // //@ maintaining 0 <= i <= a.length-1;
+        // //@ maintaining (\forall int k; 0 <= k < i; a[k] <= a[k+1]);
+        // The following two clauses don't seem to make any difference
+        //@ decreasing a.length - 1 - i;
+        //@ loop_assigns i;
+        while (i < a.length-1) {
+            //@ assume 0 <= i;
+            //@ assert i < a.length - 1;
+            //@ assert i < Integer.MAX_VALUE - 1;
+            //@ assume 0 <= i < a.length - 1 < Integer.MAX_VALUE - 1;
+            //@ assume (\forall int k; 0 <= k < i; a[k] <= a[k+1]);
+            if (a[i] > a[i+1]) {
+                //@ assert (\exists int k; 0 <= k < a.length-1; a[k] > a[k+1]);
+                return false;
+            }
+            //@ assert 0 <= i < a.length-1 < Integer.MAX_VALUE-1;
+            //@ assert (\forall int k; 0 <= k <= i; a[k] <= a[k+1]);
+            i = i+1;
+            //@ assert 0 <= i <= a.length-1 < Integer.MAX_VALUE-1;
+        }
+        //@ show i, a.length;
+        //@ assert 0 <= i <= Integer.MAX_VALUE;
+        //@ assert 0 <= a.length-1 <= Integer.MAX_VALUE;
+        //@ assert i == a.length-1;
         //@ assert (\forall int k; 0 <= k < a.length-1; a[k] <= a[k+1]);
-        //@ assert (\exists int l; 0 <= l && l < a.length; a[l] == max); 
-        return max;
+        return true;
     }
 }

@@ -1,0 +1,19 @@
+AssumeExample2Ans.java:38: verify: Show statement expression i has value 2147483645
+        //@ show i, a.length;
+                 ^
+AssumeExample2Ans.java:38: verify: Show statement expression a.length has value 2147483646
+        //@ show i, a.length;
+                    ^
+AssumeExample2Ans.java:42: verify: The prover cannot establish an assertion (Assert) in method isSortedIncreasing
+        //@ assert (\forall int k; 0 <= k < a.length-1; a[k] <= a[k+1]);
+            ^
+AssumeExample2Ans.java:38: verify: Show statement expression i has value 2147481299
+        //@ show i, a.length;
+                 ^
+AssumeExample2Ans.java:38: verify: Show statement expression a.length has value 16495
+        //@ show i, a.length;
+                    ^
+AssumeExample2Ans.java:41: verify: The prover cannot establish an assertion (Assert) in method isSortedIncreasing
+        //@ assert i == a.length-1;
+            ^
+6 verification failures
