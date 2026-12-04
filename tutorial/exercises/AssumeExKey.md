@@ -24,7 +24,7 @@ One way to write assume statements that make the code verify is as follows.
 ```
 
 The `reserseArray` method stores the length of array `a` and creates a new integer array `b`. Then a for-loop runs from 0 up to `a.length`, and within the for-loop each element of `a` is copied into the appropriate place in `b`. This will set the last index of `b` to the first element in `a`. After the value of `b` is set at `len-1`, `len` is decremented by 1. This will cause a lot of warnings if we do not specify that both `i` and `(len-i)-1` are in the valid range of zero to `a.length`. So we need to include this as an assumption anytime we have a loop and need to ensure that we are not going out of bounds. Note that there are better ways of handling loops which we will see in the "[Specifying Loops](https://www.openjml.org/tutorial/Loops)" tutorial, but for now we will handle loops using the `assume` clause. 
-```java
+```Java
 //@ ensures \result.length == a.length;
 public int[] reverseArray(int[] a) {
 	int len = a.length;
