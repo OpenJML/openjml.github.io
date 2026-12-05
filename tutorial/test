@@ -2,6 +2,20 @@
 
 J=`(cd ../../OpenJML/OpenJMLsrc; pwd)`
 PATH=$J:$PATH
+## With COV set (make tutorial-tests), each example and exercise writes its own coverage data,
+## OpenJMLTest/cov/tutorial-<name>.exec. 'cov <name>' starts a test, ending the previous one; with per-test
+## coverage, cov_end reports its outcome (X, which each test starts at 0, is merged back into the overall X).
+cov() {
+  [ -n "${COV++}" ] || return 0
+  cov_end
+  XS=$X; X=0; COV_PENDING=1
+  . "$J/../OpenJMLTest/setup-coverage" "tutorial-$1"
+}
+cov_end() {
+  [ -n "$COV_PENDING" ] || return 0
+  if [ "$X" = 0 ]; then cov_record tutorial PASS; else cov_record tutorial FAIL; fi
+  X=$(( XS | X )); COV_PENDING=
+}
 X=0 
 
 ## Each example, .check script and exercise is stopped after $TIMEOUT seconds (default 300)
@@ -31,6 +45,7 @@ for f in $files ; do
   log=$(mktemp logXXXXXXXX )
   h=`echo $f | sed -e 's/java/check/'`;
   if [ -e $h -a "$f" != "$h" ]; then continue; fi
+  cov "${f%.*}"
   if [ -e $h ]; then
     echo $f
     run_with_timeout bash $f; e=$?
@@ -76,6 +91,7 @@ for f in $files ; do
   fi ;
   rm -rf $log $logt
 done 
+cov_end
 
 if [ -z "$1" ]; then
 echo CHECKING EXERCISES
@@ -83,6 +99,7 @@ cd exercises
 for f in *.java ; do 
   logx=$(mktemp "$PWD/logxXXXXXXXX")
   echo Checking $f
+  cov "exercise-${f%.java}"
   h=`echo $f | sed -e 's/java/out/'`
   ## OpenJML's 'Not implemented' notes (each with its two continuation lines) are left out:
   ## they name files by absolute path
@@ -100,6 +117,7 @@ for f in *.java ; do
   fi
   rm -rf $logx
 done
+cov_end
 cd ..
 fi
 rm -rf log*
