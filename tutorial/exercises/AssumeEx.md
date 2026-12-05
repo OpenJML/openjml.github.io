@@ -26,41 +26,30 @@ title: JML Tutorial - Exercises - Assume Statements
 + Understand how `assume` can be used for loops
 
 ## **Question 2**
-**The following code has an error with finding the max value in an array. Determine how assume statements can be used to find where in the code the error occurs.**
-```Java
-    public int sortFindMax(int[] a) {
-        //@ assume a != null; // in place of a precondition
-        int max;
-
-        for (int i = 0; i < a.length-1; i++) {
-            for (int j = i+1; j < a.length; j++) {
-                // first assume here (or both first and second)
-                // second assume here
-                if (a[i] > a[j]) {
-                    int temp = a[i];
-                    a[i] = a[j];
-                    a[j] = temp;
-                }
-            }
-        }
-        // third assume here (or both third and fourth)
-        // fourth assume here
-        max = a[a.length-1];
-        // fifth assume here
-        //@ assert (\exists int m; 0 < m < a.length; a[m] <= max);
-        //@ assert (\forall int k; 0 < k < a.length; a[k-1] <= a[k]);
-        return max;
-    }
+**The following code is supposed to swap its arguments and place them in the instance fields `a` and `b` so as to make the final assertion true. However, it has several verification errors. Add an assume statement that will allow the code to verify. Is that the only assumption needed? (See the lesson on [preconditions](https://www.openjml.org/tutorial/Preconditions) for how to make that assumption visible to clients.)
 ```
+{% include_relative AssumeDebug.java %}
+```
+
 **Learning Objectives:** 
 + Understand how `assume` can be used for debugging 
 + Understand the relationship between `assume` and `assert`
 + Understand the differences between `assume` and `assert`
 
+## **Question 3 (Extra Credit)**
+The following is a challenging question, and should only be done by those who already understand [quantified expressions](https://www.openjml.org/tutorial/Expressions) and [how to specify loops](https://www.openjml.org/tutorial/Loops).
+Consider the following code, which does not verify and is not correct.
+```
+{% include_relative AssumeExample2.java %}
+```
+Using assume statements (instead of loop specifications), correct the code above and get it to verify.
+
 ## **[Answer Key](AssumeExKey)**
+
 ## **[All exercises](https://www.openjml.org/tutorial/exercises/exercises)**
 
 ## Resources
-+ [Code for question 1](AssumeExample1.java)
-+ [Code for question 2](AssumeExample2.java)
-
++ [Question 1 Java](AssumeExample1.java)
++ [Question 2 Java](AssumeDebug.java)
++ [Question 3 Java](AssumeExample2.java)
++ [All exercises](https://www.openjml.org/tutorial/exercises/exercises)

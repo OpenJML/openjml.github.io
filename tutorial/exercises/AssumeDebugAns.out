@@ -1,0 +1,3 @@
+AssumeDebug.java:12: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method swap: overflow in int sum
+        a = a + b;
+              ^

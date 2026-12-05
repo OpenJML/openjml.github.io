@@ -1,26 +1,23 @@
 // openjml --esc AssumeExample2.java
 public class AssumeExample2 {
-    public int sortFindMax(int[] a) {
-        //@ assume a != null; // in place of a precondition
-        int max;
+    public boolean isSortedNonDecreasing(int[] a) {
+        //@ assume a != null; // implicit in JML, so not needed
+ 
+        int i = 0;
 
-        for (int i = 0; i < a.length-1; i++) {
-            for (int j = i+1; j < a.length; j++) {
-                // first assume here (or both first and second)
-                // second assume here
-                if (a[i] > a[j]) {
-                    int temp = a[i];
-                    a[i] = a[j];
-                    a[j] = temp;
-                }
+        while (i < a.length-1) {
+            // first assume below
+
+            if (a[i] > a[i+1]) {
+                //@ assert (\exists int k; 0 <= k < a.length-1; a[k] > a[k+1]);
+                return false;
             }
-        }
-        // third assume here (or both third and fourth)
-        // fourth assume here
-        max = a[a.length-1];
-        // fifth assume here
-        //@ assert (\exists int m; 0 < m < a.length; a[m] <= max);
-        //@ assert (\forall int k; 0 < k < a.length; a[k-1] <= a[k]);
-        return max;
+ 
+            i = i+1;
+         }
+         // second assume (or several) below
+
+         //@ assert (\forall int k; 0 <= k < a.length-1; a[k] <= a[k+1]);
+        return true;
     }
 }
