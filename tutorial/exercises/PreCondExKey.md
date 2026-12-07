@@ -23,7 +23,7 @@ Note that [in JML it is already implicit that the array argument `a` is not null
 ## **Question 2**
 We know that the method takes three parameters, the user's current balance, the price of an item, and the number of items to be purchased. To ensure the balance is never negative, we require the following:
 
-a. the user's current balance is non-negative;
+a. the user's current balance is non-negative and finite;
 
 b. the price is at least 0;
 
@@ -48,7 +48,7 @@ requires !(Double.isNaN(balance) || Double.isNaN(price));
 However, in our preferred solution below, we use separate requires clauses stating that each double argument must not be NaN. One advantage to using two separate requires clauses, is that verification error messages for calls to the method that could pass NaN to either argument will be easier (for the client) to understand.
 
 ```Java
-    //@ requires !Double.isNaN(balance);
+    //@ requires !Double.isNaN(balance) && Double.isFinite(balance);
     //@ requires 0.0 <= balance;
     //@ requires !Double.isNaN(price);
     //@ requires 0.0 <= price;
@@ -62,14 +62,14 @@ However, in our preferred solution below, we use separate requires clauses stati
     }
 ```
 
-Note that we use `0.0 <= balance` because a balance might be zero, and that would suffice to purchase an item that is free.  The preconditions requiring the price to be non-negative and the quantity to be positive, together with the precondition `(price*n) <= balance` do, however, require that the balance is sufficient to purchase the given number of items.
+Note that we use `0.0 <= balance` because a balance might be zero, and that would suffice to purchase an item that is free.  The balance must be a number (not NaN). If the balance was not finite, then the subtraction might not make sense. The preconditions requiring the price to be non-negative and the quantity to be positive, together with the precondition `(price*n) <= balance` do, however, require that the balance is sufficient to purchase the given number of items.
 
 **Incorrect Version 1:**
 
 An incorrect solution is as follows.
 
 ```
-    //@ requires !Double.isNaN(balance);
+    //@ requires !Double.isNaN(balance) && Double.isFinite(balance);
     //@ requires 0.0 <= balance;
     //@ requires !Double.isNaN(price);
     //@ requires 0.0 <= price;
@@ -93,7 +93,7 @@ The above specification doesn't require `(price*n) <= balance`, so the balance m
 Another incorrect answer is as follows.
 
 ```Java
-    //@ requires !Double.isNaN(balance);
+    //@ requires !Double.isNaN(balance) && Double.isFinite(balance);
     //@ requires 0.0 <= balance;
     //@ requires !Double.isNaN(price);
     //@ requires (price*n) <= balance;
@@ -117,6 +117,7 @@ The following are some additional questions to think about with respect to what 
         //@ assert 0.0 <= balance;
 ```
 instead of also asserting that `balance <= oldBalance`?
+3. What happens if the balance is not required to be finite?
 
 ## **Question 3**
 

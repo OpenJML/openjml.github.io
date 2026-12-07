@@ -1,7 +1,7 @@
 // openjml --esc PreCondEx2Wrong.java
 public class PreCondEx2Wrong {
 
-    //@ requires !Double.isNaN(balance);
+    //@ requires !Double.isNaN(balance) && Double.isFinite(balance);
     //@ requires 0.0 <= balance;
     //@ requires !Double.isNaN(price);
     //@ requires 0.0 <= price;
