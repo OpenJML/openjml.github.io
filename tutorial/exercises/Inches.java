@@ -11,6 +11,7 @@ public class Inches {
     //@ old double epsilon = 0.1e-9;
     //@ requires !Double.isNaN(oth);
     //@ requires 0.0 <= oth;
+    //@ requires Double.MIN_VALUE <= multiple*oth <= Double.MAX_VALUE;
     //@ ensures Math.abs(measure - multiple*oth) < epsilon;
     public Inches(double oth, int multiple) {
         measure = multiple * oth;

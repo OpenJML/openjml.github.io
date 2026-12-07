@@ -2,10 +2,10 @@
 public class InchesAns {
     private /*@ spec_public @*/ double measure;
 
-    //@ public initially !Double.isNaN(measure);
+    //@ public initially !Double.isNaN(measure) && Double.isFinite(measure);
     //@ public initially 0.0 <= measure;
     
-    //@ requires !Double.isNaN(inches);
+    //@ requires !Double.isNaN(inches) && Double.isFinite(inches);
     //@ requires 0.0 <= inches;
     public InchesAns(double inches) {
         measure = inches;
@@ -15,10 +15,10 @@ public class InchesAns {
     //@ requires !Double.isNaN(oth);
     //@ requires 0.0 <= oth;
     //@ requires 0 < multiple;
+    //@ requires Double.MIN_VALUE <= multiple*oth <= Double.MAX_VALUE;
     //@ ensures Math.abs(measure - multiple*oth) < epsilon;
     public InchesAns(double oth, int multiple) {
         measure = multiple * oth;
-        //@ assume !Double.isNaN(measure); // only needed temporarily.
     }
 
     public void test() {
