@@ -35,7 +35,7 @@ public int area(int w, int h);
 ```
 
 ## **Question 4**
-**Specify and correctly implement a method that returns the average of two `double`s. The interface of the method should be as follows.**
+**Specify and correctly implement a method that returns the average of two `double`s. Watch out both for NaN and for underflows and overflows. The interface of the method should be as follows.**
 
 ```
     public double average(double x, double y);

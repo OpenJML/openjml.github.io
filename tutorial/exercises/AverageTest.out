@@ -5,6 +5,6 @@ AverageTest.java:7: verify: The prover cannot establish an assertion (Preconditi
     public double average(double x, double y) {
                   ^
 .\Average.java:5: verify: Precondition conjunct is false: !Double.isNaN(y)
-      @ requires !Double.isNaN(y) && Double.isFinite(y);
+      @ requires !Double.isNaN(y);
                  ^
 3 verification failures

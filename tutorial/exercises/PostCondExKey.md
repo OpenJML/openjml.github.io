@@ -54,16 +54,15 @@ Thus an entire solution could look like the following.
 
 ## **Question 4**
 
-The answer can vary, but one possible specification and implementation is the following.
-```
+The answer can vary, but one possible specification and implementation is the following. Note that the third precondition avoids overflows and underflows in calculating `x+y`.
+```Java
     /*@ requires !Double.isNaN(x);
       @ requires !Double.isNaN(y);
+      @ requires Double.MIN_VALUE <= x+y <= Double.MAX_VALUE;
       @ ensures Math.abs(\result - (x+y)/2.0) < 0.001; @*/
     public double average(double x, double y) {
         return (x+y)/2.0;
     }
 ```
-
-(Currently, in OpenJML 21.0.28, the requires clauses are not needed for the above to verify, but if one of the arguments is NaN, then the postcondition should be false. So it is always good practice to rule out NaN, as otherwise the implementation cannot be correct.)
 
 Notice that the specification above only requires that the result be approximately equal to the expected value, although the approximation might vary. Since floating point arithmetic is only an approximation of real arithmetic, it is best to never compare floating point numbers for equality using `==` (or `!=`).
