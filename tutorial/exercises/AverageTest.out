@@ -1,0 +1,10 @@
+AverageTest.java:7: verify: The prover cannot establish an assertion (Precondition: .\Average.java:8:) in method main
+        double res = av.average(2.0, nan);
+                               ^
+.\Average.java:8: verify: Associated declaration: AverageTest.java:7:
+    public double average(double x, double y) {
+                  ^
+.\Average.java:5: verify: Precondition conjunct is false: !Double.isNaN(y)
+      @ requires !Double.isNaN(y) && Double.isFinite(y);
+                 ^
+3 verification failures
