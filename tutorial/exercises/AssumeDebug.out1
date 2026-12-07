@@ -1,0 +1,19 @@
+AssumeDebug.java:14: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method swap: underflow in int sum
+        a = a + b;
+              ^
+AssumeDebug.java:15: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method swap: overflow in int difference
+        b = a - b;
+              ^
+AssumeDebug.java:14: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method swap: overflow in int sum
+        a = a + b;
+              ^
+AssumeDebug.java:15: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method swap: underflow in int difference
+        b = a - b;
+              ^
+AssumeDebug.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method swap: underflow in int difference
+        a = a - b;
+              ^
+AssumeDebug.java:16: verify: The prover cannot establish an assertion (ArithmeticOperationRange) in method swap: overflow in int difference
+        a = a - b;
+              ^
+6 verification failures

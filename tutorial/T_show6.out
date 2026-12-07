@@ -6,30 +6,46 @@ T_show1.java:3: verify: Associated declaration: T_show1.java:10:
       ^
 
 TRACE of T_show1.max(int,int,int,int)
-T_show1.java:1: 	requires true; 
-			VALUE: true	 === true
+T_show1.java:3: 	Specification case: precondition true
 T_show1.java:6: 	int maxSoFar = a
-			VALUE: maxSoFar	 === ( - 536 )
+			VALUE: a	 === (- 2)
+			VALUE: maxSoFar	 === (- 2)
 T_show1.java:7: 	if (b > maxSoFar) ...
+			VALUE: b	 === 0
+			VALUE: maxSoFar	 === (- 2)
 			VALUE: b > maxSoFar	 === true
 			VALUE: (b > maxSoFar)	 === true
 				Condition = true
 T_show1.java:7: 	maxSoFar = b
-			VALUE: maxSoFar = b	 === ( - 535 )
+			VALUE: b	 === 0
+			VALUE: maxSoFar = b	 === 0
 T_show1.java:8: 	if (c > maxSoFar) ...
-			VALUE: c > maxSoFar	 === true
-			VALUE: (c > maxSoFar)	 === true
-				Condition = true
-T_show1.java:8: 	maxSoFar = c
-			VALUE: maxSoFar = c	 === 1
+			VALUE: c	 === (- 1)
+			VALUE: maxSoFar	 === 0
+			VALUE: c > maxSoFar	 === false
+			VALUE: (c > maxSoFar)	 === false
+				Condition = false
 T_show1.java:9: 	if (d > maxSoFar) ...
+			VALUE: d	 === 1
+			VALUE: maxSoFar	 === 0
 			VALUE: d > maxSoFar	 === true
 			VALUE: (d > maxSoFar)	 === true
 				Condition = true
 T_show1.java:9: 	maxSoFar = c
-			VALUE: maxSoFar = c	 === 1
+			VALUE: c	 === (- 1)
+			VALUE: maxSoFar = c	 === (- 1)
 T_show1.java:10: 	return maxSoFar;
+			VALUE: maxSoFar	 === (- 1)
 T_show1.java:3: 	ensures \result >= a && \result >= b && \result >= c && \result >= d; 
+			VALUE: \result	 === (- 1)
+			VALUE: a	 === (- 2)
+			VALUE: \result >= a	 === true
+			VALUE: \result	 === (- 1)
+			VALUE: b	 === 0
+			VALUE: \result >= b	 === false
+			VALUE: \result >= a && \result >= b	 === false
+			VALUE: \result >= a && \result >= b && \result >= c	 === false
+			VALUE: \result >= a && \result >= b && \result >= c && \result >= d	 === false
 T_show1.java:10: Invalid assertion (Postcondition)
 : T_show1.java:3: Associated location
 

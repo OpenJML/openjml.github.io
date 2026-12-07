@@ -4,7 +4,7 @@ ObjPair.java:16: verify: The prover cannot establish an assertion (Precondition:
 ObjPair.java:5: verify: Associated declaration: ObjPair.java:16:
     public ObjPair(Object f, Object s) {
            ^
-ObjPair.java:16: verify: Precondition conjunct is false: null != null
+ObjPair.java:16: verify: Precondition conjunct is false: f != null
         ObjPair oops = new ObjPair(null, seven); // <-- ERROR: this line wrong!
                                    ^
 3 verification failures

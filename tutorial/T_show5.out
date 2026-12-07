@@ -6,14 +6,13 @@ T_show1.java:3: verify: Associated declaration: T_show1.java:10:
       ^
 
 TRACE of T_show1.max(int,int,int,int)
-T_show1.java:1: 	requires true; 
+T_show1.java:3: 	Specification case: precondition true
 T_show1.java:6: 	int maxSoFar = a
 T_show1.java:7: 	if (b > maxSoFar) ...
 				Condition = true
 T_show1.java:7: 	maxSoFar = b
 T_show1.java:8: 	if (c > maxSoFar) ...
-				Condition = true
-T_show1.java:8: 	maxSoFar = c
+				Condition = false
 T_show1.java:9: 	if (d > maxSoFar) ...
 				Condition = true
 T_show1.java:9: 	maxSoFar = c

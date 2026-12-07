@@ -49,7 +49,7 @@ for f in $files ; do
   if [ -e $h ]; then
     echo $f
     run_with_timeout bash $f; e=$?
-    if [ $e -eq 124 ]; then X=1; echo "TIMEOUT after $TIMEOUT s: " $f; elif [ $e -ne 0 ]; then X=1; fi
+    if [ $e -eq 124 ]; then X=1; echo "TIMEOUT after $TIMEOUT s: " $f; elif [ $e -ne 0 ]; then X=1; echo $f FAILED; fi
     continue
   fi
   o=`echo $f | sed -e 's/java/out/'`;
