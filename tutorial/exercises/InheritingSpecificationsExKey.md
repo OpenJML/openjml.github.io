@@ -66,30 +66,7 @@ The method `isFemale()` is `spec_pure` which allows it to be used in specificati
 One solution is the following class.
 
 ```Java
-public class Animal implements Gendered,
-           NormalSetAge, ExceptionalSetAge {
-    protected boolean _gen; //@ in gender;
-    /*@ protected represents gender
-      @           = (_gen ? "female" : "male"); 
-      @*/
-
-    protected int _age = 0; //@ in age;
-    //@ protected represents age = _age;
-    
-    //@ requires g.equals("female")||g.equals("male");
-    //@ ensures gender.equals(g) && age == 0;
-    public Animal(String g) 
-    { _gen = g.equals("female"); }
-
-    public /*@ spec_pure @*/ boolean isFemale() 
-    { return _gen; }
-
-    public void setAge(int a) {
-        if (a < _age) { throw new IllegalArgumentException(); }
-        _age = a;
-    }
-}
-
+{% include_relative Animal.java %}
 ```
 
 Note how the protected model field is represented using a protected represents clause. 
@@ -99,30 +76,13 @@ Also note that the additional specification case for the method `setAge` begins 
 ## **Question 6**
 One solution is the following class.
 
-```
-public class Human extends Animal {
-    //@ public model boolean discount; //@ in age;
-    protected boolean _discount = false; //@ in discount;
-    //@ protected represents discount = _discount;
-
-    /*@ also
-      @   requires age <= a && 65 <= a && a <= 150;
-      @   assignable age;
-      @   ensures discount;   @*/
-    public void setAge(int a) {
-	super.setAge(a);
- 	if (65 <= a) { _discount = true; }
-    }
-
-    //@ requires g.equals("female")||g.equals("male");
-    //@ ensures gender.equals(g);
-    public Human(String g) {
-        super(g);
-    }
-}
+```Java
+{% include_relative Human.java %}
 ```
 
 This exercise shows that a subtype may add additional fields to a datagroup, in this case the model field `discount` was added to the datagroup `age`. In addition, each model field names a datagroup, and so the concrete field, `_discount` that represents that model field must be added to that datagroup, as `_discount` is added to the datagroup `discount`, which makes it implicitly part of the datagroup `age`, and so `_discount` becomes assignable in the `setAge` method.
+
+Note how the specification of `setAge` begins with the keyword `also`, which says to the reader that it is adding additional specification cases to the inherited ones.
 
 ## **Question 7**
 One solution is as follows.
