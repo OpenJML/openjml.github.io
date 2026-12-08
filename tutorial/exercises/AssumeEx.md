@@ -38,7 +38,7 @@ title: JML Tutorial - Exercises - Assume Statements
 
 ## **Question 3 (Extra Credit)**
 The following is a challenging question, and should only be done by those who already understand [quantified expressions](https://www.openjml.org/tutorial/Expressions) and [how to specify loops](https://www.openjml.org/tutorial/Loops).
-Consider the following code, which does not verify and is not correct.
+Consider the following code, which is suppose to return true when the argument array `a` is sorted in non-decreasing order; however, this code does not verify and is not correct.
 ```
 {% include_relative AssumeExample2.java %}
 ```
