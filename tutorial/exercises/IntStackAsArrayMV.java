@@ -4,6 +4,7 @@ public class IntStackAsArrayMV implements IntStackMV {
     private int _size; //@ in size;
     //@ private represents size = _size;
     private int _elems[]; //@ in elems; //@ maps _elems[*] \into elems;
+    //@ private represents elems = new \seq<Integer>.of(_elems);
 
     //@ private invariant _elems.length == MAX_SIZE;
 
