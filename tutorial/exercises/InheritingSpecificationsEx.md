@@ -8,54 +8,13 @@ title: JML Tutorial - Exercises - Inheriting Specifications
 **Consider the following class, `Point`.**
 
 ```Java
-public class Point {
-    protected /*@ spec_public @*/ int x, y;
-
-    //@ ensures x == xv && y == yv;
-    public Point(int xv, int yv) {
-        x = xv;
-        y = yv;
-    }
-
-    //@ ensures \result == x;
-    //@ spec_pure
-    public int getX() {
-        return x;
-    }
-
-    //@ ensures \result == y;
-    //@ spec_pure
-    public int getY() {
-        return y;
-    }
-
-    //@ assignable x;
-    //@ ensures x == newX;
-    public void setX(int newX) {
-        x = newX;
-    }
-
-    //@ assignable y;
-    //@ ensures y == newY;
-    public void setY(int newY) {
-        y = newY;
-    }
-}
+{% include_relative Point.java %}
 ```
 
 **Now consider the following subclass, `PositivePoint`.**
 
-```
-public class PositivePoint extends Point {
-    //@ public invariant 0 < x;
-    //@ public invariant 0 < y;
-
-    //@ requires 0 < xv && 0 < yv;
-    //@ ensures x == xv && y == yv;
-    public PositivePoint(int xv, int yv) {
-        super(xv, yv);
-    }
-}
+```Java
+{% include_relative PositivePoint.java %}
 ```
 
 **The `PositivePoint` class restricts the `x` and `y` coordinates to be positive; note the invariants and the precondition on the constructor. This raises the following questions.**
