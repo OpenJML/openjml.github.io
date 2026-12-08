@@ -82,7 +82,9 @@ This is still a choice made at runtime. Upon encountering a false assertion, the
 Remember that assertions in Java are disabled at runtime by default. So executing the compiled program with `openjml-java` requires the 
 option `-esa` to enable the assertions; if executing with `java`, use `-ea`:
 
-`java -cp .:jmlruntime.jar -ea -Dorg.jmlspecs.openjml.rac=javaassert T_RacOutput`
+`java -cp .:$OJ/jmlruntime.jar -ea -Dorg.jmlspecs.openjml.rac=javaassert T_RacOutput`
+
+where `$OJ` is the OpenJML installation folder (see [RAC Compilation](RACCompilation)).
 
 produces
 ```
