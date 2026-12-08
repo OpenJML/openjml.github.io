@@ -25,7 +25,8 @@ public class AnimalWithEquals implements GenderedWithEquals,
         if (!(obj instanceof AnimalWithEquals)) {
             return false;
         }
-        //@ assert (obj instanceof AnimalWithEquals) && (obj instanceof GenderedWithEquals);
+        //@ assert (obj instanceof AnimalWithEquals);
+        //@ assert (obj instanceof GenderedWithEquals);
         AnimalWithEquals awe = (AnimalWithEquals) obj;
         if (awe == null || !(this._gen  == awe._gen)
             || !(this._age == awe._age)) {

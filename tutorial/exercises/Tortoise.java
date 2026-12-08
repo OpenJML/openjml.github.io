@@ -3,7 +3,7 @@ public class Tortoise extends Animal {
     protected int _age; //@ in age;
     //@ protected represents age = _age;
 
-    //@ requires g.equals("female")||g.equals("male");
+    //@ requires g.equals("female") || g.equals("male");
     //@ ensures gender.equals(g) && age == 0;
     public Tortoise(String g) {
         super(g);
