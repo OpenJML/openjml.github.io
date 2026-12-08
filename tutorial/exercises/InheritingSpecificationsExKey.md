@@ -19,7 +19,7 @@ c. Java code that would demonstrate the problem is as follows.
         pp.setX(-3);
 ```
 
-The call `pp.setX(-3)` satisfies the precondition specified for `setX` in `Point`, but either the postcondition of that specification (for `setX` in `Point`) or the (first) invariant in `PositivePoint` must be violated in the code for `setX`.
+The call `pp.setX(-3)` satisfies the precondition specified for `setX` in `Point`, but either the postcondition of that specification (for `setX` in `Point`) or the (first) invariant in `PositivePoint` will be violated in the inherited code for `setX`.
 
 ## **Question 2**
 One solution to this exercise is as follows. Since the `setAge` method is an added method, its specification does not need to start with `also`. However, this interface inherits the model field `age` from the super-interface `Age`. This solution uses `normal_behavior` to emphasize that when the precondition is true, no exception can be thrown. This behavior is implicitly `public` because the method is public (and the specification is also in an interface).
