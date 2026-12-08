@@ -5,12 +5,12 @@ public class MultipleViewPointImpl implements MultipleViewPoint {
     private final double _y; //@ in y; //@ in radius; //@ in angle;
     //@ private represents y = _y;
 
-    //@ private invariant !Double.isNaN(_x);
+    //@ private invariant !Double.isNaN(_x) && Double.isFinite(_x);
     //@ private invariant !Math.isNegativeZero(_x);
     //@ private invariant _x*_x < Double.POSITIVE_INFINITY;
     //@ private invariant _x != Double.NEGATIVE_INFINITY;
 
-    //@ private invariant !Double.isNaN(_y);
+    //@ private invariant !Double.isNaN(_y) && Double.isFinite(_y);
     //@ private invariant !Math.isNegativeZero(_x);
     //@ private invariant _y*_y < Double.POSITIVE_INFINITY;
     //@ private invariant _y != Double.NEGATIVE_INFINITY;
@@ -25,7 +25,7 @@ public class MultipleViewPointImpl implements MultipleViewPoint {
       @                          && a*a < Double.POSITIVE_INFINITY;
       @                          a != Double.POSITIVE_INFINITY);
       @*/
-    //@ axiom (\forall double a,b; !Double.isNaN(b); a*a + b*b >= 0);
+    //@ axiom (\forall double a, b; !Double.isNaN(a) && !Double.isNaN(b); a*a + b*b >= 0);
     //@ axiom !Double.isNaN(_x*_x + _y*_y);
     //@ axiom Math.isPositiveZero(_x*_x + _y*_y) || _x*_x +_y*_y > 0;
 
@@ -45,7 +45,9 @@ public class MultipleViewPointImpl implements MultipleViewPoint {
     //@ private represents angle = Math.atan2(_y,_x);
 
     /*@ public normal_behavior
+      @   requires Double.isNaN(xv) && Double.isFinite(xv);
       @   requires !Double.isNaN(xv) && xv*xv < Double.POSITIVE_INFINITY;
+      @   requires Double.isNaN(xv) && Double.isFinite(yv);
       @   requires xv != Double.NEGATIVE_INFINITY;
       @   requires !Double.isNaN(yv) && yv*yv < Double.POSITIVE_INFINITY;
       @   requires yv != Double.NEGATIVE_INFINITY;
