@@ -5,6 +5,6 @@ public class TestPP {
         // PositivePoint2 pp = new PositivePoint2(3,4);
         PositivePoint pp = new PositivePoint(3,4);
         pp.setX(-3);
-        //@ assert 0 < pp.x;
+        //@ assert 0 < pp.x;  // ERROR: not true!
     }
 }
