@@ -1,0 +1,6 @@
+C:\cygwin64\usr\local\openjml\specs\java\lang\String.jml:811: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
+    //@    old String n1 = s1 == null ? "null" : s1;
+           ^
+C:\cygwin64\usr\local\openjml\specs\java\lang\String.jml:812: Note: Not implemented for static checking: method axioms with old clauses: method concat(java.lang.@org.jmlspecs.annotation.Nullable String,java.lang.@org.jmlspecs.annotation.Nullable String)
+    //@    old String n2 = s2 == null ? "null" : s2;
+           ^

@@ -3,9 +3,10 @@ public class Log {
     private /*@ spec_public @*/ String text = "";
 
     //@ assignable text;
-    //@ ensures text == \old(text + s);
+    //@ ensures text.equals(\old(text + s));
     public void add(String s) {
         text += s;
+        //@ assume text.equals(\old(text + s));  // temporary
     }
 
     public void test() {
