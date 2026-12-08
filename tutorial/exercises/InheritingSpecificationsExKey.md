@@ -65,30 +65,36 @@ The method `isFemale()` is `spec_pure` which allows it to be used in specificati
 ## **Question 5**
 One solution is the following class.
 
-```
-public class Human extends Animal {
-    //@ public model boolean discount; //@ in age;
-    protected boolean _discount = false; //@ in discount;
-    //@ protected represents discount = _discount;
+```Java
+public class Animal implements Gendered,
+           NormalSetAge, ExceptionalSetAge {
+    protected boolean _gen; //@ in gender;
+    /*@ protected represents gender
+      @           = (_gen ? "female" : "male"); 
+      @*/
 
-    /*@ also
-      @   requires age <= a && 65 <= a && a <= 150;
-      @   assignable age;
-      @   ensures discount;   @*/
-    public void setAge(int a) {
-	super.setAge(a);
- 	if (65 <= a) { _discount = true; }
-    }
-
+    protected int _age = 0; //@ in age;
+    //@ protected represents age = _age;
+    
     //@ requires g.equals("female")||g.equals("male");
-    //@ ensures gender.equals(g);
-    public Human(String g) {
-        super(g);
+    //@ ensures gender.equals(g) && age == 0;
+    public Animal(String g) 
+    { _gen = g.equals("female"); }
+
+    public /*@ spec_pure @*/ boolean isFemale() 
+    { return _gen; }
+
+    public void setAge(int a) {
+        if (a < _age) { throw new IllegalArgumentException(); }
+        _age = a;
     }
 }
+
 ```
 
-Note how the protected model field is represented using a protected represents clause. Also note that the additional specification case for the method `setAge` begins with `also` and makes a super call to the superclass's `setAge` method. When that super call throws an exception, then the code given will pass along the exception to the caller of the method.
+Note how the protected model field is represented using a protected represents clause. 
+
+Also note that the additional specification case for the method `setAge` begins with `also` and makes a super call to the superclass's `setAge` method. When that super call throws an exception, then the code given will pass along the exception to the caller of the method.
 
 ## **Question 6**
 One solution is the following class.

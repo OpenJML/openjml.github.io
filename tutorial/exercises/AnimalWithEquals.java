@@ -18,6 +18,7 @@ public class AnimalWithEquals implements GenderedWithEquals,
     { return _gen; }
 
     public void setAge(int a) {
+        if (a < _age) { throw new IllegalArgumentException(); }
         if (_age <= a && a <= 150) { _age = a; }
     }
 
