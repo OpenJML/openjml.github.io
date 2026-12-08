@@ -1,0 +1,4 @@
+AnimalWithEquals.java:36: verify: The prover cannot establish an assertion (Assert) in method equals
+        //@ assert gender.equals(((GenderedWithEquals)obj).gender);
+            ^
+1 verification failure
