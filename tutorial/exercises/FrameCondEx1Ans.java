@@ -12,8 +12,9 @@ public class FrameCondEx1Ans {
     }
 
     //@ assignable maxValue;
-    //@ ensures x == maxValue || y == maxValue;
-    //@ ensures x <= maxValue && y <= maxValue;
+    //@ ensures maxValue == x || maxValue == y;
+    //@ ensures x <= maxValue;
+    //@ ensures y <= maxValue;
     public void determineMax() {
         boolean xgty = xGreaterThanY();
         if (xgty) {

@@ -12,7 +12,6 @@ public class FrameCondEx1 {
     }
     
     //@ ensures maxValue == x || maxValue == y;
-    //@ assignable maxValue;
     //@ ensures x <= maxValue;
     //@ ensures y <= maxValue;
     public void determineMax() {
@@ -35,8 +34,8 @@ public class FrameCondEx1 {
         //@ assert fc12.x == 1;
         //@ assert fc12.y == 2;
         fc12.determineMax();
-        //@ assert fc12.maxValue == 2;
-        //@ assert fc12.x == 1;
+        //@ assert fc12.maxValue == 2;  // ERROR: may fail!
+        //@ assert fc12.x == 1;    // ERROR: may fail!
         //@ assert fc12.y == 2;
     }
 }
