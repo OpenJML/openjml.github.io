@@ -75,7 +75,7 @@ The second states that for _some_ index within the array, the value at that inde
 * `(\forall ...; R; V)` is the same as `(\forall ...;; R ==> V)`
 * `(\exists ...; R; V)` is the same as `(exists ...;; R && V)`
 
-However separating `R` and `V` makes it easier to have an efficient implementation for runtime-assertion-checking. Note that if the range predicate is false (for example if the array `a` has length 0 in `(\forall int i; 0 <= i < a.length; V)`, then, as in logic, a forall expression will be true, but an exists expression with an empty range, such as `(\exists int i; 0 <= i < a.length; V)` will be false (with `a` has length 0).
+However separating `R` and `V` makes it easier to have an efficient implementation for runtime-assertion-checking. Note that if the range predicate is false (for example if the array `a` has length 0 in `(\forall int i; 0 <= i < a.length; V)`, then, as in logic, a forall expression will be true, but an exists expression with an empty range, such as `(\exists int i; 0 <= i < a.length; V)` will be false (when `a` has length 0).
 
 The scope of the declared variable in a quantified expression extends as far to the right as possible. Thus, it is good practice, and avoids possible confusion about the scope of the declared variable, if one puts parentheses around the entire quantified expression; however, such parentheses are not required by JML.
 
@@ -83,7 +83,7 @@ Quantified expressions are commonly used in reasoning about loops, arrays, seque
 
 ### choose
 
-The `\choose` quantifier is similar to `\exists`. Whereas `(\exists T i; R; V)` is true if there is some value of the quantified variable (`i`) for which `R && V` is true, `(\choose T i; R; V)` returns some value of `i` that makes `R && V` true (as the value of the choose expression). For example, the value of `(\choose int i; 0 <= i < a.length; a[i] == 0)` is some `int` for which the range predicate is true; in this example, that is a legal index (`i`) of array `a` holding the element 0. The type of the expression is always the type of the declared local variable (`i` in the example).
+The `\choose` quantifier is similar to `\exists`. Whereas `(\exists T i; R; V)` is true if there is some value of the quantified variable (`i`) for which `R && V` is true, `(\choose T i; R; V)` returns some value of `i` that makes `R && V` true (as the value of the choose expression). For example, the value of `(\choose int i; 0 <= i < a.length; a[i] == 0)` is some `int` for which the range predicate is true; in this example, that is a legal index (`i`) of array `a` holding the element 0. The type of the expression is always the type of the declared local variable (`i` in this example).
 
 If there is more than one such value (in our example, more than one such index `i`), then the result of the expression might be any one of them, but it will always the same one for a semantically identical expression.
 But the fact that the value could be any one satisfying the predicate means that an assertion that uses that value must hold for all cases in which the predicate is true. For example in the expression `P(\choose int i; 0 <= i < a.length; a[i] == 0)`, the value of the overall expression should not depend on the value chosen.
@@ -95,8 +95,6 @@ If `R` is false, (in our example, if there is no index `i` such that `0 <= i < a
 The `\max` and `\min` quantifiers have the same form as the quantified expressions above, except that the value term must be numeric, so that the concepts of "maximum" and "minimum" are meaningful. You might ask, for example, for the maximum and minimum values of an array:
 * `(\max int i; 0 <= i < a.length; a[i])`
 * `(\min int i; 0 <= i < a.length; a[i])`
-
-The implementation of these two expressions in OpenJML is in progress. Don’t count on them working yet.
 
 #### **As a shorthand notation**
 
@@ -165,7 +163,7 @@ The type of these expressions is a mathematical type (that is, if integer-valued
 
 If the range predicate is empty (i.e., false) then the sum is 0 and the product is 1. So these expressions are well-defined even when the range predicate is empty.
 
-The implementation of these two expressions in OpenJML is in progress. Don't count on them working yet.
+The implementation of these two expressions in OpenJML is in progress. Don't count on them working in every situation yet.
 
 ### num_of
 
@@ -173,7 +171,7 @@ A final quantified expression is `\num_of` which counts the number of times the 
 `(\numof int i; 0 <= i < a.length; a[i] == 0)` counts the number of elements of the array `a` that are 0. The expression
 `(\num_of ...; R; V)` is equivalent to `(\sum ... ; R && V; 1)`. Thus the type of a `\num_of` expression is `\bigint`.  If the range is empty, then the value of the expression is 0.
 
-The implementation of this expression in OpenJML is in progress. Don't count on it working yet.
+The implementation of this expression in OpenJML is in progress. Don't count on it working in all situations yet.
 
 TODO - what about `\let`?
 
