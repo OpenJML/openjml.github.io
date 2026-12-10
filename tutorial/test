@@ -101,10 +101,8 @@ for f in *.java ; do
   echo Checking $f
   cov "exercise-${f%.java}"
   h=`echo $f | sed -e 's/java/out/'`
-  ## OpenJML's 'Not implemented' notes (each with its two continuation lines) are left out:
-  ## they name files by absolute path
-  run_with_timeout openjml --esc $f | awk '/: Note: /{skip=2; next} skip>0{skip--; next} {print}' > $logx
-  E=${PIPESTATUS[0]}
+  run_with_timeout openjml --esc $f > $logx
+  E=$?
   if [ $E -eq 124 ]; then
     X=1; echo "TIMEOUT after $TIMEOUT s - $f FAILED"
   elif [ -e "$h" ]; then
