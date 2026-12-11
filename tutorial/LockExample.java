@@ -28,7 +28,7 @@ public class LockExample {
         }
     }
 
-    // Without an order between a and b, the set {a, b} need not have a greatest element
+    // Without an order between a and b, the set {a, b} need not have a greatest element, and \max is unspecified
     //@ requires \lockset.isEmpty();
     public void unordered() {
         synchronized (a) {
