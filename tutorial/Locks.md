@@ -2,7 +2,21 @@
 title: JML Tutorial - Reasoning about locks
 ---
 
-TODO - examples of <# and <#= and \lockset and lock order definitions
+JML does not attempt to specify concurrent programs in full, but it can describe which locks (monitors) a thread holds.
 
+* `\lockset` is the set of objects whose locks the current thread holds. Its type is `\set<Object>`, so a specification can ask `\lockset.contains(o)` (or `\lockset[o]`) and `\lockset.isEmpty()`.
+* A `synchronized (o) {...}` statement adds `o` to `\lockset` while its body executes; a `synchronized` method adds `this` (or, for a static method, the class object). When the body completes, normally or by an exception, `\lockset` has its previous value again. The specification clauses of a synchronized method are evaluated outside its lock.
+* A method call does not change the caller's `\lockset`. So `\lockset` never appears in an `assignable` clause.
+* `a <# b` says that lock `a` is ordered before lock `b`; `a <#= b` means `a <# b || a == b`. `<#` is a strict partial order (irreflexive and transitive) on non-null references; any particular order must be stated in the specifications. A program that always acquires locks in this order cannot deadlock on them.
+* `\max(s)` is the greatest element of the set `s` under `<#=` if there is one, and `null` otherwise; `\max(\lockset)` is the most recently acquired lock when locks are acquired in order.
 
+In this example, `update` acquires `a` and then `b`, so it requires that its caller not hold `b`. `client` violates that precondition. In `max`, the order of `a` and `b` determines `\max(\lockset)`; in `unordered` nothing does.
 
+```
+{% include_relative LockExample.java %}
+```
+```
+{% include_relative LockExample.out %}
+```
+
+`\lockset`, `<#` and `\max` are checked by the static checker (ESC). The runtime checker (RAC) checks `\lockset.contains(o)` and `\lockset[o]`, using `Thread.holdsLock`; other uses of `\lockset`, and `<#` and `\max`, are not checked at runtime.
