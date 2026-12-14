@@ -32,7 +32,7 @@ One solution to this exercise is as follows. Since the `setAge` method is an add
 One solution to this exercise is as follows, which leaves the inherited model field `age` unchanged upon receiving an argument that is (strictly) less than the value of `age`.
 
 ```Java
-{% include_relative ExceptionalSetAge.java %]
+{% include_relative ExceptionalSetAge.java %}
 ```
 
 ## **Question 4**
