@@ -15,6 +15,7 @@ In the following example, `update` acquires `a` and then `b`, so it requires tha
 ```Java
 {% include_relative LockExample.java %}
 ```
+OpenJML points out several problems with the above code, as shown in the following.
 ```
 {% include_relative LockExample.out %}
 ```
