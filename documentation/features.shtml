@@ -951,13 +951,13 @@ title: Features | OpenJML
 		<td></td>
 	      </tr>
 	      <tr>
-		<td>\lockset, \max</td>
+		<td>\lockset, \max, &lt;#, &lt;#=</td>
 		<td align=center>C</td>
 		<td align=center ><span class="label label-success">OK</span></td>
-		<td align=center ><span class="label label-danger">X</span></td>
-		<td align=center ><span class="label label-danger">X</span></td>
-		<td align=center ><span class="label label-danger">X</span></td>
-		<td></td>
+		<td align=center ><span class="label label-success">OK</span></td>
+		<td align=center ><span class="label label-success">OK</span></td>
+		<td align=center ><span class="label label-warning">Partial</span></td>
+		<td>RAC checks \lockset.contains(o) only</td>
 	      </tr>
 	      <tr>
 		<td>\same</td>

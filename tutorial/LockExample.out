@@ -1,0 +1,13 @@
+LockExample.java:48: verify: The prover cannot establish an assertion (Precondition: LockExample.java:9:) in method client
+            update(); // ERROR - b is held
+                  ^
+LockExample.java:9: verify: Associated declaration: LockExample.java:48:
+    public void update() {
+                ^
+LockExample.java:8: verify: Precondition conjunct is false: !\lockset.contains(b)
+    //@ requires !\lockset.contains(b);
+                 ^
+LockExample.java:36: verify: The prover cannot establish an assertion (Assert) in method unordered
+                //@ assert \max(\lockset) != null; // ERROR - a and b may be unordered
+                    ^
+4 verification failures
