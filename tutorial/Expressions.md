@@ -163,7 +163,7 @@ The type of these expressions is a mathematical type (that is, if integer-valued
 
 If the range predicate is empty (i.e., false) then the sum is 0 and the product is 1. So these expressions are well-defined even when the range predicate is empty.
 
-#### Implementation Progress
+#### IMPLEMENTATION PROGRESS
 
 The implementation of these two expressions in OpenJML is in progress. Don't count on them working in every situation yet.
 
@@ -173,7 +173,7 @@ A final quantified expression is `\num_of` which counts the number of times the 
 `(\numof int i; 0 <= i < a.length; a[i] == 0)` counts the number of elements of the array `a` that are 0. The expression
 `(\num_of ...; R; V)` is equivalent to `(\sum ... ; R && V; 1)`. Thus the type of a `\num_of` expression is `\bigint`.  If the range is empty, then the value of the expression is 0.
 
-#### Implementation Progress
+#### IMPLEMENTATION PROGRESS
 
 The implementation of this expression in OpenJML is in progress. Don't count on it working in all situations yet.
 
