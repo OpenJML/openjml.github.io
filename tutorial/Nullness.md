@@ -60,7 +60,7 @@ consider the methods in `T_Maybe` shown below.
 {% include_relative T_Maybe.java %}
 ```
 The method `fetch` assumes that the argument object `o` is non-null and simply returns it, effectively casting the argument to a non-null `Object` type.
-If the assumption were made into a [precondition](Preconditions), then would check that the argument must be non-null and would give a verification error 
+If the assumption were made into a [precondition](Preconditions), then JML would check that the argument must be non-null and would give a verification error 
 at the call site, if it could be null.  However, as written, the method could simply be used to subvert the nullness checks, as the assumption is not provable.
 
 The method `isNull` allows its argument to be null and returns `true` just when it is null. In this case it is essential to use the `nullable` type annotation on the argument to prevent complaints about some calls.
