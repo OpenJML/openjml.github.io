@@ -1,6 +1,12 @@
 // openjml --esc --progress --no-show-summary T_CallerCallee.java
 public class T_CallerCallee {
 
+  //@ requires x > y && y >= 0;
+  //@ ensures \result == (x < y + y);
+  public boolean lessThanDouble(int x, int y) {
+    return x-y < y;
+  }
+
   public void caller1() {
      boolean b1 = lessThanDouble(5,4);
      //@ assert b1 == true;
@@ -19,11 +25,5 @@ public class T_CallerCallee {
   public void caller4() {
      boolean b = lessThanDouble(4,2);
      //@ assert b == true;   // ERROR: may be false!
-  }
-
-  //@ requires x > y && y >= 0;
-  //@ ensures \result == (x < y + y);
-  public boolean lessThanDouble(int x, int y) {
-    return x-y < y;
   }
 } 

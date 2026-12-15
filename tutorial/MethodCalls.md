@@ -34,12 +34,11 @@ if the callee's preconditions are satisfied.
 So the caller, at the point of the method call,
 
 * must prove (assert) that the callee's preconditions hold
-* and then the caller may assume that the callee's postconditions will hold.
+* and then the caller may assume that the callee's postconditions will hold (on the path where the call returns normally; if an exception was thrown, then the caller may assume that the exceptional postcondition for that type of exception holds).
 
 As long as the callee's specifications are unchanged, the callee and the caller can be verified independently. (Thus the callee's specification is a summary of its behavior and is not affected by the callee's implementation details.)
 
-It is easy to see that this process works for verifying the methods in a program that do not call anything, to those methods that just call those leaves, all the way up to the top-level methods of the program. It can also be demonstrated that this process is sound when there are recursive calls, as long as it can
-be proved that the program terminates.
+This process is sound by induction. For the base case, it is easy to see that this process works for verifying the methods in a program that do not call anything. Then by induction soundness can be extended to those methods that call other soundly verified methods. This argument also applies when there are recursive calls, as long as it can be proved that the program terminates.
 
 The following code is a simple example of a two-method verification.
 
