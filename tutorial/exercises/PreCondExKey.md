@@ -33,7 +33,7 @@ c. that purchasing `n` items doesn't make the user's balance negative or increas
 
 If all these requirements are met, the assertion in the code will pass.
 
-However, it is important to note that, since we are dealing with floating point numbers, the specification must require that the arguments passed in are not NaN (otherwise the assertions will all be false). 
+However, it is important to note that, since we are dealing with floating point numbers, the specification must require that the arguments passed in are not NaN (otherwise the assertions might all be false). 
 This can be done using the method `isNaN()` of the class `Double` which is used require that both the inputs `balance` and `price` are not NaN.
 By requiring that the double arguments not be NaN, the specification operates in a more logical manner, and the user will get a verification error if they pass in a value that could be NaN. (OpenJML does not prohibit NaN arguments by default.) 
 In the following we use two requires clauses for these checks, but one could equivalently use one clause, such as the following.
@@ -102,7 +102,7 @@ Another incorrect answer is as follows.
     public double purchase(double balance, double price, int n) {
         double oldBalance = balance;
 	balance = balance - (price*n);
-        //@ assert 0.0 <= balance <= oldBalance;
+        //@ assert 0.0 <= balance <= oldBalance;   // ERROR: may fail!
 	return balance;
     }
 ```
