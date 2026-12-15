@@ -3,7 +3,7 @@ title: JML Tutorial - Specifying Exceptions
 ---
 
 JML can specify exception execution paths as well as normal execution paths.
-A normal execution is specified with one or more [ensures clauses](Postconditions).
+A normal execution is one in a method returns without throwing an exception; normal execution is specified with one or more [ensures clauses](Postconditions).
 An ensures clause specifies that if the method exits normally,
 then the postcondition must be true.
 Similarly exits with exceptions use an exceptional postcondition,
@@ -16,7 +16,7 @@ The meaning of such a signals clause is:
 if the method terminates with an exception derived from `E`,
 then the given predicate must be true.
 
-So we could write the following trivial example with does verify.
+So we could write the following trivial example, which does verify.
 ```
 {% include_relative T_Exception1.java %}
 ```
