@@ -1,13 +1,59 @@
-LockExample.java:48: verify: The prover cannot establish an assertion (Precondition: LockExample.java:9:) in method client
-            update(); // ERROR - b is held
+LockExample.java:8: error: An unknown construct \lockset is not implemented in JmlAssertionAdder.visitJmlSingleton
+    //@ requires !\lockset.has(b);
                   ^
-LockExample.java:9: verify: Associated declaration: LockExample.java:48:
-    public void update() {
-                ^
-LockExample.java:8: verify: Precondition conjunct is false: !\lockset.contains(b)
-    //@ requires !\lockset.contains(b);
+EXCEPTION java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+error: A catastrophic JML internal error occurred.  Please report the bug with as much information as you can.
+  Reason: Unexpected exception: addPreCondition java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+LockExample.java:12: error: An unknown construct \lockset is not implemented in JmlAssertionAdder.visitJmlSingleton
+                //@ assert \lockset.has(a) && \lockset.has(b);
+                           ^
+EXCEPTION java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+LockExample.java:12: warning: Unexpected exception in visitConditional: (boolean)\lockset.has(a) ? (boolean)\lockset.has(b) : false : boolean
+                //@ assert \lockset.has(a) && \lockset.has(b);
+                                           ^
+LockExample.java:52: error: A catastrophic JML internal error occurred.  Please report the bug with as much information as you can.
+
+  Reason: Unable to create unboxing expression for type E E
+LockExample.java:14: error: An unknown construct \lockset is not implemented in JmlAssertionAdder.visitJmlSingleton
+            //@ assert !\lockset.has(b);
+                        ^
+LockExample.java:52: warning: Recursive attempt to assert or assume invariants - use pure helper methods: org.jmlspecs.lang.JMLSetType
+LockExample.java:52: warning: Recursive attempt to assert or assume invariants - use pure helper methods: org.jmlspecs.lang.JMLSetType
+LockExample.java:52: warning: Recursive attempt to assert or assume invariants - use pure helper methods: org.jmlspecs.lang.JMLSetType
+C:\cygwin64\usr\local\openjml\specs\org\jmlspecs\lang\JMLSetType.jml:70: warning: Recursive attempt to assert or assume invariants - use pure helper methods: org.jmlspecs.lang.JMLSetType
+    //@ public invariant (\forall E e1, e2; elem_equals(e1,e2) ==> (has(e1) <==> has(e2)));
+                                                       ^
+C:\cygwin64\usr\local\openjml\specs\org\jmlspecs\lang\JMLSetType.jml:70: warning: Recursive attempt to assert or assume invariants - use pure helper methods: org.jmlspecs.lang.JMLSetType
+    //@ public invariant (\forall E e1, e2; elem_equals(e1,e2) ==> (has(e1) <==> has(e2)));
+                                                                       ^
+C:\cygwin64\usr\local\openjml\specs\org\jmlspecs\lang\JMLSetType.jml:70: warning: Recursive attempt to assert or assume invariants - use pure helper methods: org.jmlspecs.lang.JMLSetType
+    //@ public invariant (\forall E e1, e2; elem_equals(e1,e2) ==> (has(e1) <==> has(e2)));
+                                                                                    ^
+LockExample.java:19: error: An unknown construct \lockset is not implemented in JmlAssertionAdder.visitJmlSingleton
+    //@ requires \lockset.isEmpty();
                  ^
-LockExample.java:36: verify: The prover cannot establish an assertion (Assert) in method unordered
-                //@ assert \max(\lockset) != null; // ERROR - a and b may be unordered
-                    ^
-4 verification failures
+EXCEPTION java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+LockExample.java:22: Note: Not implemented for static checking: assert statement containing \max
+        //@ assert \max(\lockset) == null;
+                       ^
+LockExample.java:24: Note: Not implemented for static checking: assert statement containing \max
+            //@ assert \max(\lockset) == a;
+                           ^
+LockExample.java:26: Note: Not implemented for static checking: assert statement containing \max
+                //@ assert \max(\lockset) == b;
+                               ^
+LockExample.java:32: error: An unknown construct \lockset is not implemented in JmlAssertionAdder.visitJmlSingleton
+    //@ requires \lockset.isEmpty();
+                 ^
+EXCEPTION java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+LockExample.java:36: Note: Not implemented for static checking: assert statement containing \max
+                //@ assert \max(\lockset) != null; // ERROR: a and b may be unordered!
+                               ^
+LockExample.java:43: error: An unknown construct \lockset is not implemented in JmlAssertionAdder.visitJmlSingleton
+        //@ assert \lockset.has(this);
+                   ^
+EXCEPTION java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+EXCEPTION java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+EXCEPTION-Q java.lang.NullPointerException: Cannot invoke "com.sun.tools.javac.code.Scope$WriteableScope.getSymbols(com.sun.tools.javac.code.Scope$LookupKind)" because the return value of "com.sun.tools.javac.code.Symbol$TypeSymbol.members()" is null
+8 errors
+7 warnings

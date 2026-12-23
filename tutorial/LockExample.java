@@ -5,13 +5,13 @@ public class LockExample {
     //@ public invariant a != b;
 
     // Callers must not hold b, else they could deadlock with another thread running update()
-    //@ requires !\lockset.contains(b);
+    //@ requires !\lockset.has(b);
     public void update() {
         synchronized (a) {
             synchronized (b) {
-                //@ assert \lockset.contains(a) && \lockset.contains(b);
+                //@ assert \lockset.has(a) && \lockset.has(b);
             }
-            //@ assert !\lockset.contains(b);
+            //@ assert !\lockset.has(b);
         }
     }
 
@@ -33,19 +33,19 @@ public class LockExample {
     public void unordered() {
         synchronized (a) {
             synchronized (b) {
-                //@ assert \max(\lockset) != null; // ERROR - a and b may be unordered
+                //@ assert \max(\lockset) != null; // ERROR: a and b may be unordered!
             }
         }
     }
 
     // A synchronized method holds the lock on this in its body
     public synchronized void sync() {
-        //@ assert \lockset.contains(this);
+        //@ assert \lockset.has(this);
     }
 
     public void client() {
         synchronized (b) {
-            update(); // ERROR - b is held
+            update(); // ERROR: b is held!
         }
     }
 }
