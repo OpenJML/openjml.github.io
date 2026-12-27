@@ -6,10 +6,10 @@ public interface GenderedWithEquals {
     /*@ spec_pure @*/ boolean isFemale();
 
     /*@ also
-      @    ensures (obj instanceof GenderedWithEquals)
-      @             ==> (!gender.equals(((GenderedWithEquals)obj).gender)
-      @                   ==> !\result);
+      @    ensures (!(obj instanceof GenderedWithEquals)
+      @             || !gender.equals(((GenderedWithEquals)obj).gender))
+      @            ==> !\result;
       @*/
-    public /*@ pure @*/ 
+    public /*@ spec_pure @*/ 
     boolean equals(/*@ nullable @*/ Object obj);
 }

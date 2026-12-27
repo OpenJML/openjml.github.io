@@ -10,9 +10,9 @@ public class FrameCondEx1WithOneAssignable {
         x = xv;
         y = yv;
     }
-    
-    //@ ensures maxValue == x || maxValue == y;
+
     //@ assignable maxValue;
+    //@ ensures maxValue == x || maxValue == y;
     //@ ensures x <= maxValue;
     //@ ensures y <= maxValue;
     public void determineMax() {

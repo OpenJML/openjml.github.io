@@ -1,0 +1,16 @@
+MultipleViewPointImpl.java:71: verify: Validity is unknown - time or memory limit reached: : Aborted proof: timeout
+    public MultipleViewPointImpl(double xv, double yv) {
+           ^
+MultipleViewPointImpl.java:102: verify: Validity is unknown - time or memory limit reached: : Aborted proof: timeout
+    public double angle() {
+                  ^
+MultipleViewPointImpl.java:95: verify: Validity is unknown - time or memory limit reached: : Aborted proof: timeout
+    public double radius() {
+                  ^
+MultipleViewPointImpl.java:87: verify: Validity is unknown - time or memory limit reached: : Aborted proof: timeout
+    public double x() {
+                  ^
+MultipleViewPointImpl.java:91: verify: Validity is unknown - time or memory limit reached: : Aborted proof: timeout
+    public double y() {
+                  ^
+5 verification failures

@@ -101,7 +101,8 @@ for f in *.java ; do
   echo Checking $f
   cov "exercise-${f%.java}"
   h=`echo $f | sed -e 's/java/out/'`
-  run_with_timeout openjml --esc $f > $logx
+  ## A --timeout option in the exercise's first line is used here also
+  run_with_timeout openjml --esc $(head -1 $f | grep -o -e '--timeout=[0-9]*') $f > $logx
   E=$?
   if [ $E -eq 124 ]; then
     X=1; echo "TIMEOUT after $TIMEOUT s - $f FAILED"

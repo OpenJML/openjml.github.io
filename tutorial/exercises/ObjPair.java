@@ -13,6 +13,7 @@ public class ObjPair {
         Integer five = Integer.valueOf(5);
         Integer seven = Integer.valueOf(7);
         ObjPair p = new ObjPair(five, seven);
-        ObjPair oops = new ObjPair(null, seven); // <-- ERROR: this line wrong!
+        //@ assert p.fst != p.snd;
+        ObjPair oops = new ObjPair(null, seven); // <-- ERROR: this line is wrong!
     }
 }

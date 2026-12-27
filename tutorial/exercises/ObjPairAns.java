@@ -5,6 +5,7 @@ public class ObjPairAns {
     //@ requires f != s;
     //@ ensures fst == f && snd == s && fst != snd;
     public ObjPairAns(/*@ nullable @*/ Object f, /*@ nullable @*/ Object s) {
+        //@ assume f != s;
         fst = f;
         snd = s;
     }

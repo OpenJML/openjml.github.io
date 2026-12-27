@@ -7,55 +7,14 @@ title: JML Tutorial - Exercises - Inheriting Specifications
 ## **Question 1**
 **Consider the following class, `Point`.**
 
-```
-public class Point {
-    protected /*@ spec_public @*/ int x, y;
-
-    //@ ensures x == xv && y == yv;
-    public Point(int xv, int yv) {
-        x = xv;
-        y = yv;
-    }
-
-    //@ ensures \result == x;
-    //@ spec_pure
-    public int getX() {
-        return x;
-    }
-
-    //@ ensures \result == y;
-    //@ spec_pure
-    public int getY() {
-        return y;
-    }
-
-    //@ assignable x;
-    //@ ensures x == newX;
-    public void setX(int newX) {
-        x = newX;
-    }
-
-    //@ assignable y;
-    //@ ensures y == newY;
-    public void setY(int newY) {
-        y = newY;
-    }
-}
+```Java
+{% include_relative Point.java %}
 ```
 
 **Now consider the following subclass, `PositivePoint`.**
 
-```
-public class PositivePoint extends Point {
-    //@ public invariant 0 < x;
-    //@ public invariant 0 < y;
-
-    //@ requires 0 < xv && 0 < yv;
-    //@ ensures x == xv && y == yv;
-    public PositivePoint(int xv, int yv) {
-        super(xv, yv);
-    }
-}
+```Java
+{% include_relative PositivePoint.java %}
 ```
 
 **The `PositivePoint` class restricts the `x` and `y` coordinates to be positive; note the invariants and the precondition on the constructor. This raises the following questions.**
@@ -89,16 +48,19 @@ c. **If the inherited implementations of the methods `setX` and `setY` are not c
 **Specify and correctly implement a class `Tortoise` as a subclass of `Animal`. A `Tortoise` should be able to live to age 400, so add an extra specification to the method `setAge` to allow that. Be sure that your class verifies.**
 
 ## **Question 8**
-**Specify an `equals` method for the interface `Gendered`. Then correctly implement it in the class `Animal`. Make sure that two Animals (or Humans or Tortoises) with different ages are not equal, even if they have the same gender.**
+**Specify an `equals` method for the interface `Gendered` in a new interface called `GenderedWithEquals`. Then correctly implement `GenderedWithEquals` in a class `Animal`. Make sure that two Animals (or Humans or Tortoises) with different ages are not equal, even if they have the same gender.**
 
 ## Advanced Exercises
-The following two exercises delve into deeper aspects of specification inheritance and can be skipped on first reading.
+The following exercises delve into deeper aspects of specification inheritance and can be skipped on first reading.
 
 ## **Question 9**
-**Specify a version of the interface `ExceptionalSetAge`, call it `ExceptionalSetAge2` that instead of throwing an exception when the argument is strictly less than `age`, the `setAge` method should have a normal behavior that returns without assigning anything.**
+**Specify and correctly implement a version of the class `Animal` that implements the interface `GenderedWithEquals`; call this new class `AnimalWithEquals`.
 
 ## **Question 10**
-**Specify and correctly implement versions of the classes `Animal` and `Human` that inherit from `ExceptionalSetAge2`.**
+**Specify a version of the interface `ExceptionalSetAge`, call it `ExceptionalSetAge2` that instead of throwing an exception when the argument is strictly less than `age`, the `setAge` method should have a normal behavior that returns without assigning anything.**
+
+## **Question 11**
+**Specify and correctly implement versions of the classes `Animal` (call it `Animal2`) and `Human` (call it `Human2`) that inherit from `ExceptionalSetAge2`.**
 
 **Learning Objectives:**
 + Understand what behavioral subtyping is.

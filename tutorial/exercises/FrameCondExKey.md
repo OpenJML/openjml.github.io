@@ -20,8 +20,9 @@ public class FrameCondEx1 {
     }
 
     //@ assignable maxValue;
-    //@ ensures x == maxValue || y == maxValue;
-    //@ ensures x <= maxValue && y <= maxValue;
+    //@ ensures maxValue == x || maxValue == y;
+    //@ ensures x <= maxValue;
+    //@ ensures y <= maxValue;
     public void determineMax() {
         boolean xgty = xGreaterThanY();
         if (xgty) {
@@ -63,8 +64,8 @@ So one should add to the specification of `determineMax()` the following frame c
 
 However, if one only makes that change, then call of `xGreaterThanY()` in `determineMax` also causes several verification errors, including the following.
 
-```Java
-FrameCondEx1.java:27: warning: Method xGreaterThanY() has 'assignable \everything', making its caller likely impossible to verify
+```
+FrameCondEx1WithOneAssignable.java:27: warning: Method xGreaterThanY() has 'assignable \everything', making its caller likely impossible to verify
     //@ ensures \result <==> (x > y);
         ^
 ```

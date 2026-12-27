@@ -1,0 +1,4 @@
+TestPP.java:8: verify: The prover cannot establish an assertion (Assert) in method test
+        //@ assert 0 < pp.x;  // ERROR: not true!
+            ^
+1 verification failure

@@ -7,6 +7,8 @@ public interface IntStackMV {
     //@ public model instance int size;
 
     //@ public instance invariant 0 <= size <= MAX_SIZE;
+    //@ public instance invariant size <= elems.length;
+    //@ public instance invariant (\forall int i; 0 <= i < size; elems[i] != null);
 
     //@ reads size;
     //@ spec_pure
@@ -28,8 +30,8 @@ public interface IntStackMV {
     /*@ old int osize = size;
       @ requires osize < MAX_SIZE;
       @ assignable size, elems;
-      @ ensures top() == i;
       @ ensures size == osize+1;
+      @ ensures top() == i;
       @ ensures (\forall int j; 0 <= j < osize; elems[j] == \old(elems[j]));
       @*/
     public void push(int i);

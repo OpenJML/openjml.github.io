@@ -1,8 +1,4 @@
-Log.java:7: verify: The prover cannot establish an assertion (Postcondition: Log.java:6:) in method add
-    public void add(String s) {
-                ^
-Log.java:6: verify: Associated declaration: Log.java:7:
-    //@ ensures text == \old(text + s);
-        ^
-Note: Not implemented for static checking: 2 constructs in library specifications (--show-not-implemented lists them)
-2 verification failures
+Log.java:17: verify: The prover cannot establish an assertion (Assert) in method test
+        //@ assert oldlen <= l.text.length();
+            ^
+1 verification failure

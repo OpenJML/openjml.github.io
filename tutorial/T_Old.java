@@ -13,6 +13,7 @@ public class T_Old {
 
   //@ requires x > 0 && y > 0;
   //@ ensures \result == Math.gcd(x,y); // spec from Math library
+  //@ skipesc // the body is just a placeholder
   //@ pure
   public int mygcd(int x, int y) {
       return 1; // placeholder

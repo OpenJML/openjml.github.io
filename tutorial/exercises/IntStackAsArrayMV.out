@@ -1,0 +1,6 @@
+IntStackAsArrayMV.java:7: error: cannot find symbol
+    //@ private represents elems = new \seq<Integer>.of(_elems);
+                                                    ^
+  symbol:   class of
+  location: class \seq<Integer>
+1 error

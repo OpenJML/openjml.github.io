@@ -26,7 +26,7 @@ public class IntStackAsArray implements IntStack {
     //@ also
     //@  private normal_behavior
     //@   requires 0 <= n < _size;
-    //@   reads _elems, _elems[n];
+    //@   reads _size, _elems, _elems[*];
     //@   ensures \result == _elems[n];
     public int nthElement(int n) {
         //@ assert _elems.length == MAX_SIZE;

@@ -2,14 +2,13 @@
 public class Animal2 implements Gendered,
            NormalSetAge, ExceptionalSetAge2 {
     protected boolean _gen; //@ in gender;
-    /*@ protected represents gender
-      @           = (_gen ? "female" : "male"); 
+    /*@ protected represents gender = (_gen ? "female" : "male"); 
       @*/
 
     protected int _age = 0; //@ in age;
     //@ protected represents age = _age;
     
-    //@ requires g.equals("female")||g.equals("male");
+    //@ requires g.equals("female") || g.equals("male");
     //@ ensures gender.equals(g) && age == 0;
     public Animal2(String g) 
     { _gen = g.equals("female"); }

@@ -13,7 +13,7 @@ public interface IntStack {
     public int size();
 
     //@ requires 0 <= n < size();
-    //@ reads elems;
+    //@ reads size, elems;
     //@ spec_pure
     public int nthElement(int n);
 
@@ -26,8 +26,8 @@ public interface IntStack {
     /*@ old int osize = size();
       @ requires osize < MAX_SIZE;
       @ assignable size, elems;
-      @ ensures top() == i;
       @ ensures size() == osize+1;
+      @ ensures top() == i;
       @ ensures (\forall int j; 0 <= j < osize;
       @                         nthElement(j) == \old(nthElement(j)));
       @*/

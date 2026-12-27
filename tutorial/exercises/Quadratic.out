@@ -1,0 +1,4 @@
+Quadratic.java:27: verify: Validity is unknown - time or memory limit reached: : Aborted proof: timeout
+    public double[] roots() {
+                    ^
+1 verification failure

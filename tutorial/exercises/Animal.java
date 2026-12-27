@@ -2,9 +2,7 @@
 public class Animal implements Gendered,
            NormalSetAge, ExceptionalSetAge {
     protected boolean _gen; //@ in gender;
-    /*@ protected represents gender
-      @           = (_gen ? "female" : "male"); 
-      @*/
+    /*@ protected represents gender  = (_gen ? "female" : "male"); @*/
 
     protected int _age = 0; //@ in age;
     //@ protected represents age = _age;

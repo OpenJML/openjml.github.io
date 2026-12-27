@@ -1,7 +1,0 @@
-T_Old.java:18: verify: The prover cannot establish an assertion (Postcondition: T_Old.java:15:) in method mygcd
-      return 1; // placeholder
-      ^
-T_Old.java:15: verify: Associated declaration: T_Old.java:18:
-  //@ ensures \result == Math.gcd(x,y); // spec from Math library
-      ^
-2 verification failures

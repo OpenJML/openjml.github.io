@@ -1,0 +1,19 @@
+PositivePoint2.java:17: verify: The prover cannot establish an assertion (Assert) in method setX
+        //@ check 0 < newX; // invalid!
+            ^
+PositivePoint2.java:16: verify: The prover cannot establish an assertion (InvariantExit: PositivePoint2.java:3:) in method setX
+    public void setX(int newX) {
+                ^
+PositivePoint2.java:3: verify: Associated declaration: PositivePoint2.java:16:
+    //@ public invariant 0 < x;
+               ^
+PositivePoint2.java:26: verify: The prover cannot establish an assertion (Assert) in method setY
+        //@ check 0 < newY; // invalid!
+            ^
+PositivePoint2.java:25: verify: The prover cannot establish an assertion (InvariantExit: PositivePoint2.java:4:) in method setY
+    public void setY(int newY) {
+                ^
+PositivePoint2.java:4: verify: Associated declaration: PositivePoint2.java:25:
+    //@ public invariant 0 < y;
+               ^
+6 verification failures
