@@ -82,6 +82,9 @@ However, these formal arguments cannot be changed by a call (due to the way argu
 then the fields of those objects could be written to by the method. 
 So a method `m(MyType q)` might have a frame condition `assignable q.f;` 
 if `f` is a field of `MyType` that is assigned in the body of `m`.
+If `q` is null, `q.f` denotes no memory location, because nothing can be written through a null reference. So a method with a nullable argument
+does not need a separate specification case for null just to state its frame condition. The same holds for any null reference on the way to a location:
+`q.next.f` denotes nothing if either `q` or `q.next` is null, and `a[*].f` denotes the field `f` of just the non-null elements of the array `a`.
 * If a method has no external effects other than its return value, you can specify a frame condition `assignable \nothing;`.
 
 A shorthand way to say that a method `assignable \nothing;` is to designate it `pure`, as in
