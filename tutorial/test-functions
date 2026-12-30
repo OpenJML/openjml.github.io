@@ -1,0 +1,17 @@
+## Sourced by test and the .check scripts
+
+## Runs a command, given after its expected exit code. On a different code, says so in the output (so that
+## a comparison of the output fails) and returns 1.
+expect_exit() {
+    local expected=$1; shift
+    "$@"
+    local e=$?
+    [ $e = "$expected" ] || { echo "exit $e (expected $expected)"; return 1; }
+}
+
+## Prints the exit code that goes with the expected output in the file $1
+expected_code() {
+    if grep -qE '^[0-9]+ errors?$|^Exception in thread' "$1"; then echo 1
+    elif grep -qE '^[0-9]+ verification failures?$' "$1"; then echo 6
+    else echo 0; fi
+}

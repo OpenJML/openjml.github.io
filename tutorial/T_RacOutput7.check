@@ -1,3 +1,5 @@
-
+. ./test-functions
 JAR=../../OpenJML/OpenJMLsrc/jmlruntime.jar
-( openjml --rac T_RacOutput.java && java -cp .:$JAR -ea -Dorg.jmlspecs.openjml.rac=javaassert  T_RacOutput ) 2>&1 | grep -v unchecked | diff - T_RacOutput7.out
+( expect_exit 0 openjml --rac T_RacOutput.java
+  expect_exit 1 java -cp .:$JAR -ea -Dorg.jmlspecs.openjml.rac=javaassert  T_RacOutput
+) 2>&1 | grep -v unchecked | diff - T_RacOutput7.out

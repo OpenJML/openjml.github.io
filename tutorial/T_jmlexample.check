@@ -1,6 +1,6 @@
-
+. ./test-functions
 tmpfile=$(mktemp)
-openjml --esc T_jmlexample.java > $tmpfile
+expect_exit 6 openjml --esc T_jmlexample.java > $tmpfile
 h=$(pwd)
 sed -e "s|$h|.|g" < $tmpfile | tee T_jmlexample.out.actual | diff - T_jmlexample.out && rm -rf $tmpfile T_jmlexample.out.actual
 
