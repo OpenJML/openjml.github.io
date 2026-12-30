@@ -1,2 +1,4 @@
-
-( openjml --rac T_RacOutput.java && openjml-java -esa -cp . -Dorg.jmlspecs.openjml.rac=javaassert T_RacOutput ) 2>&1 | grep -v unchecked | diff - T_RacOutput6.out
+. ./test-functions
+( expect_exit 0 openjml --rac T_RacOutput.java
+  expect_exit 1 openjml-java -esa -cp . -Dorg.jmlspecs.openjml.rac=javaassert T_RacOutput
+) 2>&1 | grep -v unchecked | diff - T_RacOutput6.out

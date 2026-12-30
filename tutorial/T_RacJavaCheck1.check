@@ -1,2 +1,4 @@
-
-openjml --rac --rac-java-checks T_RacJavaCheck.java && openjml-java -cp . T_RacJavaCheck 2>&1 | diff - T_RacJavaCheck1.out
+. ./test-functions
+( expect_exit 0 openjml --rac --rac-java-checks T_RacJavaCheck.java
+  expect_exit 1 openjml-java -cp . T_RacJavaCheck
+) 2>&1 | diff - T_RacJavaCheck1.out

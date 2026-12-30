@@ -1,6 +1,6 @@
-
+. ./test-functions
 R=T_show6
 tmpfile=$(mktemp)
 C="openjml --esc --subexpressions T_show1.java"
-bash -c "$C" | grep -v "Show statement" | grep -v "VALUE" > $tmpfile
+expect_exit 6 bash -c "$C" | grep -v "Show statement" | grep -v "VALUE" > $tmpfile
 grep -v "Show statement" < $R.out | grep -v "VALUE" | diff - $tmpfile && rm -rf $tmpfile $R.out.actual

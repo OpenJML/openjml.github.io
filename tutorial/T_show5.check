@@ -1,2 +1,7 @@
-( openjml --esc --trace T_show1.java )  2>&1 | diff - T_show5.out
+. ./test-functions
+tmpfile=$(mktemp)
+expect_exit 6 openjml --esc --trace T_show1.java > $tmpfile 2>&1; E=$?
+diff $tmpfile T_show5.out
+rm -f $tmpfile
 echo "T_show5.check is nondeterministic -- check it by hand"
+exit $E
