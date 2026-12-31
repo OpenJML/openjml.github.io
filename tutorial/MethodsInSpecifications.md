@@ -73,6 +73,8 @@ Running OpenJML produces
 The call of `c.isAnythingCounted` is allowed in the specification because
 it is declared `spec_pure` in its specification. However
 `c.atMax()` is not allowed because it is not declared `spec_pure`.
+OpenJML warns about each such call. It also reports that the call is undefined: by default, a method that
+is not `spec_pure` is permitted to throw an exception, and then the assertion has no value.
 If you add that modifier to the declaration of `atMax` then this example will
 verify (cf. example `T_PureMethod2.java`).
 
