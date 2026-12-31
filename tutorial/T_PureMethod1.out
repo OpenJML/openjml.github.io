@@ -7,7 +7,7 @@ T_PureMethod1.java:40: warning: A non-spec_pure method is being called where it 
 T_PureMethod1.java:42: warning: A non-spec_pure method is being called where it is not permitted: T_PureMethod1.Counter.atMax()
     //@ assert c.isAnythingCounted() && c.atMax();
                                                ^
-T_PureMethod1.java:38: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: T_PureMethod1.java:31:) in method test
+T_PureMethod1.java:38: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: T_PureMethod1.java:31:) in method test: the specification of atMax() permits an exception, so this call is undefined
     //@ assert !c.isAnythingCounted() && !c.atMax();
                                                  ^
 T_PureMethod1.java:31: verify: Associated declaration: T_PureMethod1.java:38:

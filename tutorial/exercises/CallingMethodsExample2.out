@@ -1,7 +1,7 @@
 CallingMethodsExample2.java:42: warning: A non-spec_pure method is being called where it is not permitted: CallingMethodsExample2.isClassFailing(double[])
 		//@ assert isClassFailing(classGrades);
 		                         ^
-CallingMethodsExample2.java:42: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: CallingMethodsExample2.java:25:) in method testClass
+CallingMethodsExample2.java:42: verify: The prover cannot establish an assertion (UndefinedCalledMethodPrecondition: CallingMethodsExample2.java:25:) in method testClass: the specification of isClassFailing(double[]) permits an exception, so this call is undefined
 		//@ assert isClassFailing(classGrades);
 		                         ^
 CallingMethodsExample2.java:25: verify: Associated declaration: CallingMethodsExample2.java:42:
