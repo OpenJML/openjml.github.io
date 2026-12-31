@@ -1,6 +1,13 @@
 . ./test-functions
+## T_LoopBodyError.out1, .out2, ... are accepted alternatives (another order of the messages)
 R=T_LoopBodyError
 tmpfile=$(mktemp)
 C=$(head -1 $R.java | sed -e s.//..)
 expect_exit 6 bash -c "$C" | tee $R.out.actual | grep -v "Show statement" > $tmpfile
-grep -v "Show statement" < $R.out | diff - $tmpfile && rm -rf $tmpfile $R.out.actual
+z=1
+for o in $R.out $R.out[0-9]*; do
+  grep -v "Show statement" < $o | cmp -s - $tmpfile && z=0 && break
+done
+if [ $z -eq 0 ]; then rm -f $R.out.actual; else grep -v "Show statement" < $R.out | diff - $tmpfile; fi
+rm -f $tmpfile
+exit $z

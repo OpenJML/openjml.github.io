@@ -31,5 +31,11 @@ Money.java:25: verify: Associated declaration: Money.java:19:
 Money.java:23: verify: Precondition conjunct is false: dollars + cents / 100 <= Integer.MAX_VALUE
     //@ requires dollars + cents/100 <= Integer.MAX_VALUE;
                                      ^
+Money.java:19: verify: The prover cannot establish an assertion (ExceptionList: Money.java:17:) in method equals
+        m.normalize();
+                   ^
+Money.java:17: verify: Associated declaration: Money.java:19:
+    public /*@ spec_pure @*/ boolean equals(Money m) {   // ERROR: see text!
+                                     ^
 4 warnings
-7 verification failures
+9 verification failures
