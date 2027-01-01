@@ -49,7 +49,8 @@ When `openjml` reads a class from its `.java` file (one on the command-line, or 
 
 When `openjml` reads a class from its `.class` file (there is no `.java` file, or the `.class` file is newer),
 * it looks for a corresponding `.jml` file on the specspath;
-* if it does not find one, it uses a default set of specifications for the class and its methods. A `.java` file for the class, and a `.jml` file next to it, are not used.
+* if it does not find one, then with `--check` and `--esc` it looks on the sourcepath for the class's `.java` file, and uses the `.jml` file in the same folder as that file or, if there is none, the JML in the `.java` file itself. The Java declarations in either file must match those in the `.class` file;
+* if it does not find any of these, or with `--rac` and `--compile`, it uses a default set of specifications for the class and its methods.
 
 Now the specspath by default is (almost) the same as the sourcepath, which by default is (almost) the same as the classpath, so it is common practice to use just one classpath for all three paths.
 
